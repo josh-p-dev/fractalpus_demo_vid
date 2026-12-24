@@ -368,6 +368,48 @@ export const Act2_Topology: React.FC = () => {
           })}
         </AbsoluteFill>
 
+        {/* Layer 3b: Opaque node core occluders behind all 28 GlowingNodes */}
+        <AbsoluteFill style={{ pointerEvents: "none", zIndex: 3 }}>
+          {[l0Node, ...l1Nodes, ...l2Nodes, ...l3Nodes, ...workerNodes].map(
+            (node) => {
+              const entered = frame >= node.enterFrame;
+              const localFrame = Math.max(0, frame - node.enterFrame);
+              const entrance = entered
+                ? spring({
+                    frame: localFrame,
+                    fps,
+                    config: SPRING_SNAPPY,
+                  })
+                : 0;
+              const scale = interpolate(entrance, [0, 1], [0.35, 1]);
+              const opacity = interpolate(
+                entrance,
+                [0, 0.4, 1],
+                [0, 0.85, 1],
+                clamp01
+              );
+              const occluderSize = node.size + 1;
+
+              return (
+                <div
+                  key={`occluder-${node.id}`}
+                  style={{
+                    position: "absolute",
+                    left: node.x,
+                    top: node.y,
+                    width: occluderSize,
+                    height: occluderSize,
+                    borderRadius: "50%",
+                    backgroundColor: COLORS.bg,
+                    transform: `translate(-50%, -50%) scale(${scale})`,
+                    opacity,
+                  }}
+                />
+              );
+            }
+          )}
+        </AbsoluteFill>
+
         {/* Layer 4: All 28 GlowingNode components in one container above all edges */}
         <AbsoluteFill style={{ pointerEvents: "none", zIndex: 4 }}>
           <GlowingNode
