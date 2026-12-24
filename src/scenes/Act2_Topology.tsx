@@ -374,7 +374,6 @@ export const Act2_Topology: React.FC = () => {
             x={l0Node.x}
             y={l0Node.y}
             tier="L0"
-            label={l0Node.label}
             size={l0Node.size}
             color={TIER_COLORS.L0}
             enterFrame={l0Node.enterFrame}
@@ -387,7 +386,6 @@ export const Act2_Topology: React.FC = () => {
               x={node.x}
               y={node.y}
               tier="L1"
-              label={node.label}
               size={node.size}
               color={COLORS.cyan}
               enterFrame={node.enterFrame}
@@ -401,7 +399,6 @@ export const Act2_Topology: React.FC = () => {
               x={node.x}
               y={node.y}
               tier="L2"
-              label={node.label}
               size={node.size}
               color={COLORS.cyanGlow}
               enterFrame={node.enterFrame}
@@ -415,7 +412,6 @@ export const Act2_Topology: React.FC = () => {
               x={node.x}
               y={node.y}
               tier="L3"
-              label={node.label}
               size={node.size}
               color={COLORS.emerald}
               enterFrame={node.enterFrame}
@@ -435,6 +431,61 @@ export const Act2_Topology: React.FC = () => {
               contextPct={node.contextPct}
             />
           ))}
+        </AbsoluteFill>
+
+        {/* Layer 4b: Dedicated node label pills above edges & pulse dots */}
+        <AbsoluteFill style={{ pointerEvents: "none", zIndex: 6 }}>
+          {[l0Node, ...l1Nodes, ...l2Nodes, ...l3Nodes].map((node) => {
+            if (!node.label) {
+              return null;
+            }
+            const entered = frame >= node.enterFrame;
+            const localFrame = Math.max(0, frame - node.enterFrame);
+            const entrance = entered
+              ? spring({
+                  frame: localFrame,
+                  fps,
+                  config: SPRING_SNAPPY,
+                })
+              : 0;
+            const opacity = interpolate(entrance, [0, 0.4, 1], [0, 0.85, 1], clamp01);
+            const scale = interpolate(entrance, [0, 1], [0.85, 1], clamp01);
+
+            const ringStroke = Math.max(3, Math.round(node.size * 0.06));
+            const ringRadius = node.size / 2 + Math.max(6, Math.round(node.size * 0.1));
+            const labelTop = node.y + ringRadius + ringStroke + 6;
+            const isL0 = node.id === l0Node.id;
+
+            return (
+              <div
+                key={`label-${node.id}`}
+                style={{
+                  position: "absolute",
+                  left: node.x,
+                  top: labelTop,
+                  transform: `translate(-50%, 0) scale(${scale})`,
+                  opacity,
+                  backgroundColor: "rgba(7, 9, 15, 0.88)",
+                  border: isL0
+                    ? "1px solid rgba(139, 92, 246, 0.32)"
+                    : "1px solid rgba(148, 163, 184, 0.18)",
+                  borderRadius: 6,
+                  padding: isL0 ? "3px 10px" : "2px 8px",
+                  backdropFilter: "blur(6px)",
+                  fontFamily: FONTS.sans,
+                  fontWeight: 600,
+                  color: COLORS.textPrimary,
+                  fontSize: Math.max(12, Math.round(node.size * 0.2)),
+                  letterSpacing: "-0.01em",
+                  whiteSpace: "nowrap",
+                  lineHeight: 1.2,
+                  boxShadow: "0 2px 10px rgba(7, 9, 15, 0.7)",
+                }}
+              >
+                {node.label}
+              </div>
+            );
+          })}
         </AbsoluteFill>
 
         {/* Layer 5: Top-left header badge */}
