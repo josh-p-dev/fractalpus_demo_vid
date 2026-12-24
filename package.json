@@ -6,17 +6,23 @@
     "typecheck": "tsc --noEmit",
     "studio": "remotion studio src/index.ts",
     "still:smoke": "remotion still src/index.ts FractalpusExplainer out/smoke_frame90.png --frame=90",
-    "render:master": "remotion render src/index.ts FractalpusExplainer out/fractalpus-explainer.mp4 --codec=h264 --concurrency=4"
+    "render:master": "remotion render src/index.ts FractalpusExplainer out/fractalpus-explainer.mp4 --codec=h264 --concurrency=4",
+    "web:dev": "vite",
+    "web:build": "vite build",
+    "web:preview": "vite preview"
   },
   "dependencies": {
-    "remotion": "^4.0.280",
     "@remotion/cli": "^4.0.280",
+    "@remotion/player": "4.0.551",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.280"
   },
   "devDependencies": {
     "@types/react": "^18.3.1",
     "@types/react-dom": "^18.3.1",
-    "typescript": "^5.6.3"
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.4.6"
   }
 }
