@@ -1,0 +1,22 @@
+{
+  "name": "fractalpus-demo-vid",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "studio": "remotion studio src/index.ts",
+    "still:smoke": "remotion still src/index.ts FractalpusExplainer out/smoke_frame90.png --frame=90",
+    "render:master": "remotion render src/index.ts FractalpusExplainer out/fractalpus-explainer.mp4 --codec=h264 --concurrency=4"
+  },
+  "dependencies": {
+    "remotion": "^4.0.280",
+    "@remotion/cli": "^4.0.280",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.6.3"
+  }
+}
