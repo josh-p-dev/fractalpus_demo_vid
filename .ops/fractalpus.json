@@ -1,0 +1,456 @@
+{
+  "schema_version": "1.0",
+  "org_name": "Fractalpus",
+  "models": {
+    "l0": "gemini-4-neon-medium",
+    "l1": "gemini-helium-high",
+    "l2": "gemini-helium-medium",
+    "l3": "gemini-helium-medium",
+    "l3_subagent": "gemini-helium-medium",
+    "worker": "gemini-helium-medium",
+    "subagent": "gemini-helium-medium",
+    "peer_sniper": "gpt-6.3-astra",
+    "peer_sniper_effort": "medium",
+    "allowed_l0_models": [
+      "gemini-4-neon-medium",
+      "gemini-4-neon-high"
+    ],
+    "allowed_child_models": [
+      "gemini-4-neon-medium",
+      "gemini-4-neon-low",
+      "gemini-helium-high",
+      "gemini-helium-medium",
+      "gemini-helium-low"
+    ],
+    "allowed_peer_sniper_models": [
+      "gpt-6.3-astra"
+    ],
+    "aliases": {},
+    "role_overrides": {
+      "chief_of_staff": "worker",
+      "researcher": "worker",
+      "skeptic": "worker",
+      "verifier": "worker"
+    }
+  },
+  "banned_models": {
+    "universal_substrings": [
+      "carbon",
+      "flash_lite",
+      "flash-lite"
+    ],
+    "child_only_substrings": [
+      "neon-high"
+    ],
+    "mode": "merge",
+    "unban_substrings": [],
+    "child_only_unban_substrings": [],
+    "allow_overrides": []
+  },
+  "shift_budgets": {
+    "yellow_steps": 200,
+    "red_steps": 340,
+    "yellow_turns": 150,
+    "red_turns": 240,
+    "yellow_context_pct": 0.65,
+    "red_context_pct": 0.85,
+    "context_window_tokens": 1000000,
+    "yellow_age_hours": 5.0,
+    "red_age_hours": 10.0,
+    "yellow_transcript_mb": 5.0,
+    "red_transcript_mb": 12.0,
+    "pcp_rotation_compactions": 3,
+    "red_compactions": 5,
+    "max_pcp_chars": 8192,
+    "max_single_pin_chars": 400,
+    "max_pins_block_chars": 1600,
+    "max_current_chars": 4096,
+    "by_level": {
+      "L0": {
+        "yellow_turns": 300,
+        "red_turns": 450
+      }
+    }
+  },
+  "paths": {
+    "worktree_root": ".ops/worktrees",
+    "ops_runtime_dir": "",
+    "current_state_path": ".ops/CURRENT.md",
+    "shifts_dir": ""
+  },
+  "interactive_defaults": {
+    "level": "l0",
+    "role": "coordinator"
+  },
+  "github": {
+    "repo": "josh-p-dev/fractalpus_demo_vid",
+    "enforce_issue_binding": true,
+    "require_sub_issues_per_wave": true,
+    "labels": {
+      "status": [
+        "status:ready",
+        "status:in-progress",
+        "status:in-review",
+        "status:blocked"
+      ],
+      "level": [
+        "level:l0",
+        "level:l1",
+        "level:l2",
+        "level:l3"
+      ],
+      "priority": [
+        "priority:p0",
+        "priority:p1",
+        "priority:p2"
+      ],
+      "type": [
+        "type:epic",
+        "type:feature",
+        "type:bug",
+        "type:hygiene"
+      ]
+    },
+    "peer_swarms": []
+  },
+  "safety_rails": {
+    "forbidden_path_patterns": [],
+    "max_staged_blob_mb": 50,
+    "block_force_push": true,
+    "block_no_verify": true,
+    "block_direct_main_push": true,
+    "block_rm_rf_worktree": true,
+    "block_kill_by_name": true
+  },
+  "topology": {
+    "fanout_law": {
+      "L0": "org_bus:L1",
+      "L1": "org_bus:L2",
+      "L2": "org_bus:L3",
+      "L3": "swarm:subagent"
+    },
+    "enforce_topology_hook": true,
+    "forbid_direct_code_edits_at": [
+      "L0",
+      "L1"
+    ],
+    "allowed_coordinator_edit_globs": [
+      ".ops/**",
+      "**/SHIFT_HANDOFF.*",
+      "**/deliverable.md",
+      "**/DONE.json",
+      "**/*_brief.md"
+    ],
+    "max_parallel_l1": null,
+    "max_parallel_l2_per_l1": null,
+    "max_workers_per_l2": null,
+    "max_parallel_l3_per_l2": null,
+    "max_subagents_per_l3": null,
+    "l2_direct_edit_soft_limit": 0,
+    "l2_enforce_mode": "strict"
+  },
+  "planning": {
+    "enabled": true,
+    "auto_research_before_plan": true,
+    "require_issue_plan": false,
+    "default_max_l2_per_l1": null
+  },
+  "routing": {
+    "mode": "budget-fast",
+    "allow_fallback": true,
+    "respect_role_overrides": true
+  },
+  "chief_of_staff": {
+    "enabled": true,
+    "role": "chief_of_staff",
+    "default_model_tier": "worker",
+    "allow_at_levels": [
+      "L0",
+      "L1",
+      "L2",
+      "L3"
+    ]
+  },
+  "supervisor": {
+    "enabled": true,
+    "stall_seconds": 420,
+    "loop_threshold": 3,
+    "max_restarts": 1,
+    "restart_policy": "one_for_one",
+    "auto_escalate_model": true
+  },
+  "graveyard": {
+    "enabled": true,
+    "path": ".ops/graveyard.jsonl",
+    "inject_max_scars": 3,
+    "inject_max_chars": 800,
+    "require_receipt_verified": true
+  },
+  "contract_lock": {
+    "enabled": true,
+    "lockfile": ".ops/contract.sha256"
+  },
+  "merge_train": {
+    "enabled": true,
+    "ast_interface_check": true,
+    "default_test_cmd": "",
+    "high_risk_globs": [
+      "**/auth/**",
+      "**/migrations/**",
+      ".github/workflows/**"
+    ]
+  },
+  "adaptive_routing": {
+    "mode": "shadow",
+    "ledger_path": ".ops/routing_ledger.jsonl",
+    "high_risk_threshold": 0.7,
+    "min_samples_for_rec": 5
+  },
+  "cul": {
+    "enabled": false,
+    "kill_switch_path": ".ops/cul_kill_switch",
+    "max_lease_ttl_sec": 120,
+    "allowed_tiers": [
+      "L0",
+      "L1",
+      "L2",
+      "L3"
+    ],
+    "hwnd_allowlist": [],
+    "process_allowlist": [],
+    "outcomes_log_path": ".ops/cul_outcomes.jsonl"
+  },
+  "antigravity_project_id": "",
+  "gear_state": {
+    "default": "eco",
+    "min_gear": "eco",
+    "max_gear": "high",
+    "scopes": {}
+  },
+  "gears": {
+    "eco": {
+      "models": {
+        "l0": [
+          "gemini-4-neon-high"
+        ],
+        "l1": [
+          "gemini-helium-high"
+        ],
+        "l2": [
+          "gemini-helium-medium"
+        ],
+        "l3": [
+          "gemini-helium-medium"
+        ],
+        "worker": [
+          "gemini-helium-low"
+        ],
+        "peer_sniper": [
+          "gpt-6.3-astra"
+        ]
+      },
+      "intelligence_range": [
+        "low",
+        "medium"
+      ],
+      "shift_up_when": {
+        "noul_min": 0.8,
+        "score_min": 0.8,
+        "risk_globs": [
+          "hooks/**",
+          "*secret*",
+          "*contract*"
+        ],
+        "repeated_errors_min": 2
+      },
+      "shift_down_when": {
+        "mechanical_globs": [
+          "docs/**",
+          "*.md",
+          "tests/**"
+        ],
+        "confidence_min": 0.85
+      },
+      "max_escalation_pct": 5,
+      "rationale": "Quota-stretch default: L0 on gemini-4-neon-high, L1 on gemini-helium-high, L2/L3 on gemini-helium-medium, worker on gemini-helium-low; escalate only critical hooks/secrets/contracts (<5%) to peer_sniper (gpt-6.3-astra)."
+    },
+    "cruise": {
+      "models": {
+        "l0": [
+          "gemini-4-neon-high"
+        ],
+        "l1": [
+          "gemini-helium-high"
+        ],
+        "l2": [
+          "gemini-helium-medium"
+        ],
+        "l3": [
+          "gemini-helium-medium"
+        ],
+        "worker": [
+          "gemini-helium-low"
+        ],
+        "peer_sniper": [
+          "gpt-6.3-astra"
+        ]
+      },
+      "intelligence_range": [
+        "low",
+        "medium"
+      ],
+      "shift_up_when": {
+        "noul_min": 0.5,
+        "score_min": 0.5,
+        "risk_globs": [
+          "scripts/**",
+          "hooks/**"
+        ],
+        "repeated_errors_min": 2
+      },
+      "shift_down_when": {
+        "mechanical_globs": [
+          "docs/**",
+          "*.md"
+        ],
+        "confidence_min": 0.8
+      },
+      "max_escalation_pct": 15,
+      "rationale": "Balanced default: L0 on gemini-4-neon-high, L1 on gemini-helium-high, L2/L3 on gemini-helium-medium, worker on gemini-helium-low; auto-shift up on elevated 0.50-0.79 risk or repeated failures (up to 15% escalation to peer_sniper gpt-6.3-astra)."
+    },
+    "high": {
+      "models": {
+        "l0": [
+          "gemini-4-neon-high"
+        ],
+        "l1": [
+          "gemini-helium-high"
+        ],
+        "l2": [
+          "gemini-helium-medium"
+        ],
+        "l3": [
+          "gemini-helium-medium"
+        ],
+        "worker": [
+          "gemini-helium-low"
+        ],
+        "peer_sniper": [
+          "gpt-6.3-astra"
+        ]
+      },
+      "intelligence_range": [
+        "medium",
+        "high"
+      ],
+      "shift_up_when": {
+        "noul_min": 0.35,
+        "score_min": 0.4,
+        "risk_globs": [
+          "scripts/**",
+          "hooks/**",
+          "src/**"
+        ],
+        "repeated_errors_min": 1
+      },
+      "shift_down_when": {
+        "mechanical_globs": [
+          "docs/**",
+          "*.md"
+        ],
+        "confidence_min": 0.9
+      },
+      "max_escalation_pct": 35,
+      "rationale": "Tighter-gate complex work: L0 on gemini-4-neon-high, L1 on gemini-helium-high, L2/L3 on gemini-helium-medium, worker on gemini-helium-low; tighter Jev PR/receipt gates and proactive peer_sniper (gpt-6.3-astra) audits (up to 35% escalation)."
+    },
+    "overdrive": {
+      "models": {
+        "l0": [
+          "gemini-4-neon-high"
+        ],
+        "l1": [
+          "gemini-helium-high"
+        ],
+        "l2": [
+          "gemini-helium-medium"
+        ],
+        "l3": [
+          "gemini-helium-medium"
+        ],
+        "worker": [
+          "gemini-helium-low"
+        ],
+        "peer_sniper": [
+          "gpt-6.3-astra"
+        ]
+      },
+      "intelligence_range": [
+        "high",
+        "high"
+      ],
+      "shift_up_when": {
+        "noul_min": 0.0,
+        "score_min": 0.0,
+        "risk_globs": [
+          "**"
+        ],
+        "repeated_errors_min": 1
+      },
+      "shift_down_when": {
+        "mechanical_globs": [],
+        "confidence_min": 1.0
+      },
+      "max_escalation_pct": 100,
+      "rationale": "Full-escalation sprint (explicit human opt-in): L0 on gemini-4-neon-high, L1 on gemini-helium-high, L2/L3 on gemini-helium-medium, worker on gemini-helium-low; 100% risk-glob escalation to peer_sniper (gpt-6.3-astra) within banned_models."
+    }
+  },
+  "privacy": {
+    "airgap_mode": false
+  },
+  "federated_tablets": {
+    "export_enabled": false
+  },
+  "peer_reviewers": {
+    "max_passes_per_pr": 1,
+    "skip_trivial_under_files": 4,
+    "auto_leverage_when_enabled": true,
+    "codex": {
+      "enabled": false,
+      "cli": "codex",
+      "default_model": "gpt-5.3-codex",
+      "effort": "auto"
+    },
+    "claude_code": {
+      "enabled": false,
+      "cli": "claude",
+      "default_model": "claude-opus-4-6",
+      "effort": "auto"
+    }
+  },
+  "constraints": [],
+  "preset_name": "budget-fast",
+  "description": "High-throughput, low-cost tiering: capable L0 coordinator paired with fast economical models across L1, L2, and workers. Ideal for refactors, boilerplate sweeps, migrations, and rapid prototyping.",
+  "repo_profile": {
+    "primary_stack": "Generic",
+    "languages": [],
+    "frameworks": [],
+    "package_managers": [],
+    "commands": {
+      "build": [],
+      "test": [],
+      "lint": [],
+      "typecheck": []
+    },
+    "monorepo": {
+      "is_monorepo": false,
+      "tool": "",
+      "workspaces": []
+    },
+    "packages": [],
+    "risk_globs": [
+      "**/auth/**",
+      "**/migrations/**",
+      ".github/workflows/**"
+    ]
+  }
+}

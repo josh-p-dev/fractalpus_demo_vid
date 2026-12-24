@@ -1,0 +1,26 @@
+# Local / secret environment files
+.env
+.env.*
+!.env.example
+
+# Fractalpus runtime / machine-local state (keep tracked config & PCP)
+.ops/fractalpus.local.json
+.ops/shifts/
+.ops/worktrees/
+.ops/runs/
+.ops/cache/
+.ops/*.jsonl
+.ops/*.db
+.ops/*.db-wal
+.ops/*.db-shm
+.ops/*.lock
+
+# Node / Python / Video build artifacts
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+dist/
+build/
+out/
+.cache/

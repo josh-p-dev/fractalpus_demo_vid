@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "project": "fractalpus_demo_vid",
+  "repo": "josh-p-dev/fractalpus_demo_vid",
+  "status": "active",
+  "revision": 1,
+  "scope_repo": ".",
+  "superseded_by": null,
+  "authorized_by": "repo-owner",
+  "mission": "Programmatically create a polished 2-3 minute minimal-text, no-narration animated explainer video demonstrating how Fractalpus works and why coding-harness users should use it, built by Fractalpus itself.",
+  "created_at": "2026-12-24T13:51:02Z",
+  "updated_at": "2026-12-24T13:51:02Z",
+  "updated_utc": "2026-12-24T13:51:02Z",
+  "org": {
+    "l0": "gemini-4-neon-medium",
+    "l1": "gemini-helium-high",
+    "l2": "gemini-helium-medium",
+    "worker": "gemini-helium-medium"
+  },
+  "active_fronts": [],
+  "constraints": [
+    "Respect model bans and tier routing in .ops/fractalpus.json",
+    "Keep PRs small, tested, and independently reviewed before merge",
+    "Never commit secrets or machine-local paths"
+  ]
+}
