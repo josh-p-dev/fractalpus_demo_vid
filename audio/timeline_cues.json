@@ -1,0 +1,292 @@
+{
+  "schema_version": "1.0",
+  "title": "Fractalpus Demo Video — Programmatic Dark-Synth Soundtrack",
+  "fps": 60,
+  "duration_sec": 155.0,
+  "total_frames": 9300,
+  "sample_rate": 48000,
+  "channels": 2,
+  "normalization": {
+    "target_peak_dbfs": -1.5,
+    "max_amplitude": 0.85,
+    "fade_in_sec": 0.5,
+    "fade_out_sec": 3.0
+  },
+  "mp3": {
+    "output_path": "public/audio/soundtrack.mp3",
+    "bitrate_kbps": 320
+  },
+  "acts": [
+    {
+      "id": "act1",
+      "number": 1,
+      "name": "The Single-Chat Bottleneck",
+      "start_sec": 0.0,
+      "end_sec": 25.0,
+      "start_frame": 0,
+      "end_frame": 1499,
+      "mood": "tense_minimal_sub_clock",
+      "root_hz": 55.0,
+      "cues": [
+        {
+          "time_sec": 0.0,
+          "frame": 0,
+          "type": "sub_pulse_start",
+          "label": "Minimal sub-bass pulse begins"
+        },
+        {
+          "time_sec": 15.0,
+          "frame": 900,
+          "type": "glitch_window_start",
+          "label": "Glitch bottleneck window opens"
+        },
+        {
+          "time_sec": 23.0,
+          "frame": 1380,
+          "type": "glitch_window_end",
+          "label": "Glitch bottleneck window closes"
+        }
+      ]
+    },
+    {
+      "id": "act2",
+      "number": 2,
+      "name": "Fractalpus Awakens (4-Tier Fan-Out)",
+      "start_sec": 25.0,
+      "end_sec": 55.0,
+      "start_frame": 1500,
+      "end_frame": 3299,
+      "mood": "luminous_bioluminescent_fanout",
+      "root_hz": 110.0,
+      "cues": [
+        {
+          "time_sec": 25.0,
+          "frame": 1500,
+          "type": "rising_swell",
+          "label": "Bioluminescent rising swell into fan-out"
+        },
+        {
+          "time_sec": 27.0,
+          "frame": 1620,
+          "type": "node_ping",
+          "tier": "L0",
+          "pitch_hz": 329.63,
+          "label": "L0 node activation ping"
+        },
+        {
+          "time_sec": 31.0,
+          "frame": 1860,
+          "type": "node_ping",
+          "tier": "L1",
+          "pitch_hz": 440.0,
+          "label": "L1 node activation ping"
+        },
+        {
+          "time_sec": 35.0,
+          "frame": 2100,
+          "type": "node_ping",
+          "tier": "L2",
+          "pitch_hz": 493.88,
+          "label": "L2 node activation ping"
+        },
+        {
+          "time_sec": 40.0,
+          "frame": 2400,
+          "type": "node_ping",
+          "tier": "L3",
+          "pitch_hz": 659.25,
+          "label": "L3 node activation ping"
+        },
+        {
+          "time_sec": 46.0,
+          "frame": 2760,
+          "type": "node_ping",
+          "tier": "worker",
+          "pitch_hz": 880.0,
+          "label": "Worker node activation ping"
+        }
+      ]
+    },
+    {
+      "id": "act3",
+      "number": 3,
+      "name": "Disjoint Ownership & GitHub Memory",
+      "start_sec": 55.0,
+      "end_sec": 85.0,
+      "start_frame": 3300,
+      "end_frame": 5099,
+      "mood": "buoyant_parallel_arpeggio",
+      "root_hz": 146.83,
+      "cues": [
+        {
+          "time_sec": 64.0,
+          "frame": 3840,
+          "type": "pr_merge_chime",
+          "step": 1,
+          "label": "PR merge chime 1"
+        },
+        {
+          "time_sec": 71.0,
+          "frame": 4260,
+          "type": "pr_merge_chime",
+          "step": 2,
+          "label": "PR merge chime 2"
+        },
+        {
+          "time_sec": 77.0,
+          "frame": 4620,
+          "type": "pr_merge_chime",
+          "step": 3,
+          "label": "PR merge chime 3"
+        },
+        {
+          "time_sec": 82.0,
+          "frame": 4920,
+          "type": "pr_merge_chime",
+          "step": 4,
+          "label": "PR merge chime 4"
+        }
+      ]
+    },
+    {
+      "id": "act4",
+      "number": 4,
+      "name": "Lossless Shift Handoff",
+      "start_sec": 85.0,
+      "end_sec": 110.0,
+      "start_frame": 5100,
+      "end_frame": 6599,
+      "mood": "tension_dip_shimmer_renew",
+      "root_hz": 123.47,
+      "cues": [
+        {
+          "time_sec": 87.0,
+          "frame": 5220,
+          "type": "tension_dip_start",
+          "label": "Shift handoff tension dip begins"
+        },
+        {
+          "time_sec": 92.0,
+          "frame": 5520,
+          "type": "tension_dip_end",
+          "label": "Shift handoff tension dip ends"
+        },
+        {
+          "time_sec": 94.0,
+          "frame": 5640,
+          "type": "shimmer_sweep_start",
+          "label": "Renewal shimmer sweep begins"
+        },
+        {
+          "time_sec": 98.0,
+          "frame": 5880,
+          "type": "shimmer_sweep_end",
+          "label": "Renewal shimmer sweep ends"
+        }
+      ]
+    },
+    {
+      "id": "act5",
+      "number": 5,
+      "name": "Smart Gearing & Safety Rails",
+      "start_sec": 110.0,
+      "end_sec": 135.0,
+      "start_frame": 6600,
+      "end_frame": 8099,
+      "mood": "tight_rhythmic_precision",
+      "root_hz": 110.0,
+      "cues": [
+        {
+          "time_sec": 114.0,
+          "frame": 6840,
+          "type": "click_shift",
+          "step": 1,
+          "label": "Gear shift click 1"
+        },
+        {
+          "time_sec": 118.0,
+          "frame": 7080,
+          "type": "click_shift",
+          "step": 2,
+          "label": "Gear shift click 2"
+        },
+        {
+          "time_sec": 122.0,
+          "frame": 7320,
+          "type": "click_shift",
+          "step": 3,
+          "label": "Gear shift click 3"
+        },
+        {
+          "time_sec": 125.0,
+          "frame": 7500,
+          "type": "verify_chime",
+          "step": 1,
+          "pitch_hz": 523.25,
+          "label": "Verification chime 1"
+        },
+        {
+          "time_sec": 127.5,
+          "frame": 7650,
+          "type": "verify_chime",
+          "step": 2,
+          "pitch_hz": 659.25,
+          "label": "Verification chime 2"
+        },
+        {
+          "time_sec": 130.0,
+          "frame": 7800,
+          "type": "verify_chime",
+          "step": 3,
+          "pitch_hz": 783.99,
+          "label": "Verification chime 3"
+        },
+        {
+          "time_sec": 132.5,
+          "frame": 7950,
+          "type": "verify_chime",
+          "step": 4,
+          "pitch_hz": 1046.5,
+          "label": "Verification chime 4"
+        }
+      ]
+    },
+    {
+      "id": "act6",
+      "number": 6,
+      "name": "The Meta Payoff",
+      "start_sec": 135.0,
+      "end_sec": 155.0,
+      "start_frame": 8100,
+      "end_frame": 9299,
+      "mood": "expansive_triumphant_resolve",
+      "root_hz": 110.0,
+      "cues": [
+        {
+          "time_sec": 135.0,
+          "frame": 8100,
+          "type": "chord_swell_start",
+          "label": "Triumphant chord swell begins"
+        },
+        {
+          "time_sec": 147.0,
+          "frame": 8820,
+          "type": "chord_swell_peak",
+          "label": "Triumphant chord swell peaks"
+        },
+        {
+          "time_sec": 148.0,
+          "frame": 8880,
+          "type": "final_chord",
+          "label": "Final resolving chord"
+        },
+        {
+          "time_sec": 152.0,
+          "frame": 9120,
+          "type": "fade_out_start",
+          "label": "Master fade-out begins"
+        }
+      ]
+    }
+  ]
+}
